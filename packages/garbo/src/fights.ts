@@ -2253,6 +2253,15 @@ function runShadowRiftTurn(): void {
     cliExecute("parka spikolodon");
     const macro = Macro.skill($skill`Launch spikolodon spikes`).basicCombat();
     garboAdventureAuto(bestShadowRift(), macro);
+  } else if (
+    have($item`McHugeLarge left ski`) &&
+    get("_mcHugeLargeAvalancheUses") < 3 &&
+    have($effect`Shadow Affinity`) &&
+    get("encountersUntilSRChoice") >= 2
+  ) {
+    freeFightOutfit({ acc3: $item`McHugeLarge left ski` }).dress();
+    const macro = Macro.skill($skill`McHugeLarge Avalanche`).basicCombat();
+    garboAdventureAuto(bestShadowRift(), macro);
   } else {
     adv1(bestShadowRift(), -1, ""); // We wanted to use NC forcers, but none are suitable now
   }
